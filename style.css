@@ -1,0 +1,47 @@
+:root {
+  --bg: #f7f4ee;
+  --text: #1d1b18;
+  --muted: #6b665e;
+  --accent: #d9662f;
+  --rule: #e4ded3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --text: #ece9e4;
+    --muted: #a19c94;
+    --accent: #f08a4b;
+    --rule: #2a2a2e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+p, li { margin: 0 0 12px; }
+ul { padding-left: 22px; }
+a { color: var(--accent); }
+.meta { color: var(--muted); margin-bottom: 32px; }
+nav { margin-bottom: 32px; font-size: 0.95rem; }
+nav a { margin-right: 16px; }
+.form { margin-top: 28px; display: flex; flex-direction: column; }
+.form label { font-weight: 600; margin: 14px 0 6px; }
+.form .optional { color: var(--muted); font-weight: 400; }
+.form input, .form select, .form textarea {
+  font: inherit; color: var(--text); background: transparent;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
+}
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form button {
+  margin-top: 20px; align-self: flex-start; font: inherit; font-weight: 600;
+  color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer;
+}
+.form button:disabled { opacity: 0.6; cursor: default; }
+#result.ok { color: #2f7d4f; }
+#result.error { color: #c0392b; }
